@@ -71,10 +71,10 @@ Die Brennraumtür selbst ist **nicht direkt** in der Modbus-Map exportiert, sond
 | 40 | `sAbgasTempMaxLimit`       | int32 | ×0.1 | °C | ✓ | Abgastemp-Sicherheitslimit (270°C) |
 | **42** | **`BrennPhase`**       | int32 | enum | —  | ✓✓ | **Brennzyklus-Phase** (siehe Enum unten) |
 | **44** | **`BoilerStatus`**     | int32 | enum | —  | ✓✓ | Kessel-Betriebsmodus (siehe Enum unten) |
-| 46 | `StatusBitmap` | int32 | enum/bitfield? | — | ✓ | 0/35/43/61 beobachtet; 35 historisch bei offener Tür. 61 vorläufig zu „Puffertemperatur erreicht“ zugeordnet. 43 im Abschaltverlauf bis Standby, Touch-Meldung und Bedeutung unbekannt; kein belegter Fehler-/Übertemperatur-/Puffercode. Bitfeldstruktur nicht belegt. |
+| 46 | `StatusBitmap` | int32 | enum/bitfield? | — | ✓ | 0/35/43/61 beobachtet; 35 historisch bei offener Tür. 61 vorläufig zu „Puffertemperatur erreicht“ zugeordnet. 43 im Abschaltverlauf bis Standby, Touch-Meldung und Bedeutung unbekannt; kein belegter Fehler-/Übertemperatur-/Puffercode. Bitfeldstruktur nicht belegt. Zusätzlich auf einer Anlage bestätigt: Wert 28 entspricht Alarm 0028 „Material Deckelschalter“ im Alarmarchiv der Steuerung. Gültigkeit für andere Firmwarestände offen; | 
 | **48** | **`KesselTemp_Ist`**   | int32 | ×0.1 | °C | ✓✓ | Kesseltemperatur (live) |
 | **50** | **`AbgasTemp_Ist`** | int32 | ×0.1 | °C | ✓✓ | Abgastemperatur (live). |
-| **52** | **`RuecklaufTemp_Ist`**| int32 | ×0.1 | °C | ✓✓ | Rücklauftemperatur (live) |
+| **52** | **`RuecklaufTemp_Ist`**| int32 | ×0.1 | °C | ✓✓ | Rücklauftemperatur (live) | Rohwert -3000 (skaliert -300,0 °C) bei Touch-Anzeige „#NV“ beobachtet; auf der untersuchten Anlage als ungültiger/nicht verfügbarer Temperaturwert zu behandeln. Gültigkeit für andere Firmwarestände offen. |
 | **54** | **`O2_Ist`**           | int32 | ×0.1 | %  | ✓✓ | Restsauerstoff-Rohanzeige. Sehr niedrige Werte auch innerhalb Phase 7 beobachtet; ihre Höhe allein kennzeichnet keinen inaktiven Sensor. HA filtert nach Phase, nicht nach einer zusätzlichen O₂-Untergrenze. Standbywerte bleiben ausgeschlossen; Messgültigkeit und physische Ursache sind damit nicht bestätigt. |
 | 56 | `?O2Soll_Live` | int32 | ×0.1? | %? | ✓ | Abgastemperaturabhängiges O₂-Sollmodell auch im nachgelagerten Beobachtungsfenster bei unveränderten Endpunkten eng gestützt. Touch-Ist/Soll-Seite gefunden; übereinstimmender Nullzustand bestätigt weder Zuordnung noch Skala. Nichtnull-Abgleich offen. |
 | **58** | **`PrimaerIst`** | int32 | ×0.1 HA; ? real | %? | ✓✓ | Historischer Primärluft-Match. Funktionszuordnung bleibt, Skala offen. |
